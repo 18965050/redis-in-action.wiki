@@ -15,7 +15,7 @@
 
 ###snapshot
 快照方式生成的文件名称和存放路径在配置项 *dbfilename* 和 *dir* 中指定
-- 快照启用的5中方式:
+- 快照启用的5种方式:
 	- 执行BGSAVE命令. 会使redis fork一个子进程进行快照处理, 而主进程进行读写请求
 	- 执行SAVE命令. redis会阻塞所有读写请求, 直到快照重新生成
 	- 配置save行. 比如:
@@ -49,7 +49,7 @@ redis可进行主从配置. 设置为slave server可通过:
 redis复制启动流程:
 ![复制启动](attachment/img/3/master-slave-flow.png)
 
-当slave连接到master复制是,slave内存的中的数据就会丢失掉,转而变成从master同步过来的数据
+当slave连接到master复制时,slave内存的中的数据就会丢失掉,转而变成从master同步过来的数据
 redis不支持master-master复制. 即两个server互设为对方的slave
 
 ###master-slave链
