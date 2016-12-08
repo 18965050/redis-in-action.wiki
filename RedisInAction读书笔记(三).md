@@ -14,6 +14,8 @@
 	- AOF:每个触发写操作的命令触发
   两种方式可以分开, 结合,或根本不使用
 
+  如果你熟悉MySQL, 可理解为snapshot相当于redo日志, AOF相当于binlog日志
+
 ###snapshot
 快照方式生成的文件名称和存放路径在配置项 *dbfilename* 和 *dir* 中指定
 - 快照启用的5种方式:
@@ -67,7 +69,7 @@ slave也可以再拥有slave,这种方式可减轻从单一master同步的压力
 - watch,unwatch和discard: watch会在一个监视的对象上加锁.当这个对象发生变化时, 事务就会被取消(*discard*)
 ![watch用法](attachment/img/3/watch-usage.png)
 
--redis client api提供了pipeline()和sync()方法, 这可看作是批次执行的方式. 将批次所有请求一次发送,极大提升了性能(Jedis Pipeline事件上相当于对multi/exec进行了封装)
+- redis client api提供了pipeline()和sync()方法, 这可看作是批次执行的方式. 将批次所有请求一次发送,极大提升了性能(Jedis Pipeline事件上相当于对multi/exec进行了封装)
 
 ##性能诊断
 redis提供了一个工具 `redis-benchmark` 可用于诊断redis的性能.
