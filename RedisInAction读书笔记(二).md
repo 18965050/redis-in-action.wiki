@@ -39,7 +39,7 @@
 
 ##Pub/Sub
 ![pub/sub操作](attachment/img/2/pub-sub-command.png)
--pub/sub命令使用的两个注意:
+- pub/sub命令使用的两个注意:
 	- 如果一个client订阅(*subscribe*)了某个通道(*channel*),但处理速度比较慢, 会导致消息不断缓存在redis server上,最终因超过内存分配上限而被操作系统停掉.(redis新版本中不会出现此问题, 因为新增了个配置项 client-output-buffer-limit, 当buffer超过此限制, 会disconnect 订阅的client)
 	- 可靠性问题. 如果订阅client断开并在重连过程中有消息发送过来, 这client收不到此消息
 
