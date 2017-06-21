@@ -12,9 +12,10 @@
 - redis的两种数据存储方式
 	- snapshot:根据一定的时间或写入次数等触发.存在数据丢失情况 
 	- AOF:每个触发写操作的命令触发
-  两种方式可以分开, 结合,或根本不使用
+  
+两种方式可以分开, 结合,或根本不使用
 
-  如果你熟悉MySQL, 可理解为snapshot相当于redo日志, AOF相当于binlog日志
+如果你熟悉MySQL, 可理解为snapshot相当于redo日志, AOF相当于binlog日志
 
 ### snapshot
 快照方式生成的文件名称和存放路径在配置项 *dbfilename* 和 *dir* 中指定
